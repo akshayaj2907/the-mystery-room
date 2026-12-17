@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #090b12;
+    color: #ede4d3;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-image:
+      radial-gradient(circle at 20% 15%, rgba(212, 168, 83, 0.06), transparent 45%),
+      radial-gradient(circle at 80% 85%, rgba(30, 42, 74, 0.18), transparent 50%);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Cinzel', Georgia, serif;
+  }
+}
+
+/* Custom vintage scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d1019;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2f2a24;
+  border-radius: 4px;
+  border: 1px solid rgba(212, 168, 83, 0.2);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4b3d2c;
+}
+
+/* Interactive SVG object polish */
+.hidden-object-group {
+  cursor: pointer;
+  transition: filter 0.22s ease, opacity 0.35s ease;
+}
+
+.hidden-object-group:hover {
+  filter: drop-shadow(0 0 6px rgba(241, 211, 138, 0.48));
+}
+
+.hidden-object-found {
+  pointer-events: none;
+  opacity: 0.26;
+  filter: saturate(0.4);
+}
+
+@keyframes dustFloat {
+  0%, 100% {
+    transform: translate(0px, 0px);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate(10px, -16px);
+    opacity: 0.6;
+  }
+}
+
+.dust-mote {
+  animation: dustFloat 7s ease-in-out infinite;
+}
+
+@keyframes hintBeacon {
+  0%, 100% {
+    transform: scale(0.92);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 0.45;
+  }
+}
+
+.hint-beacon {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hintBeacon 1.3s ease-in-out infinite;
+}
